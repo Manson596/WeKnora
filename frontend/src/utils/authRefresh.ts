@@ -7,6 +7,7 @@
  */
 
 import { getApiBaseUrl } from './api-base'
+import { embeddedOptions } from '../embedded/environment'
 
 const AUTH_STORAGE_KEYS = [
   'weknora_token',
@@ -97,6 +98,11 @@ export function isEmbedPage(): boolean {
 }
 
 export function redirectToLogin() {
+  const embedded = embeddedOptions()
+  if (embedded) {
+    embedded.onAuthRequired?.()
+    return
+  }
   if (typeof window === 'undefined') return
   const loginPath = `${getApiBaseUrl()}/login`
   if (window.location.pathname === loginPath) return

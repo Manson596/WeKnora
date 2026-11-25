@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { getThemeRoots } from '../embedded/environment'
 import {
   loadPreference,
   savePreference,
@@ -210,20 +211,24 @@ const lastApplied: { sans: string; mono: string; scale: string } = {
 }
 
 function applyFont() {
-  const root = document.documentElement
+  const roots = getThemeRoots()
+  for (const root of roots) applyFontToRoot(root)
+}
+
+function applyFontToRoot(root: HTMLElement) {
   if (!root) return
   const sansStack = SANS_STACKS[currentSans.value] ?? SANS_STACKS[DEFAULT_SANS]
   const monoStack = MONO_STACKS[currentMono.value] ?? MONO_STACKS[DEFAULT_MONO]
   const scale = String(FONT_SCALES[currentSize.value] ?? FONT_SCALES[DEFAULT_SIZE])
-  if (lastApplied.sans !== sansStack) {
+  if (root.style.getPropertyValue('--app-font-family') !== sansStack) {
     root.style.setProperty('--app-font-family', sansStack)
     lastApplied.sans = sansStack
   }
-  if (lastApplied.mono !== monoStack) {
+  if (root.style.getPropertyValue('--app-font-family-mono') !== monoStack) {
     root.style.setProperty('--app-font-family-mono', monoStack)
     lastApplied.mono = monoStack
   }
-  if (lastApplied.scale !== scale) {
+  if (root.style.getPropertyValue('zoom') !== scale) {
     // Apply size via CSS zoom on <html> so the multiplier reaches every
     // element — including the ~1000+ hard-coded `font-size: NNpx` rules
     // scattered across the frontend. The previous approach set

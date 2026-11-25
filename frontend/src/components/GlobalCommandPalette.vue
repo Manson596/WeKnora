@@ -171,6 +171,7 @@
 </template>
 
 <script setup lang="ts">
+import { isEmbeddedTarget } from "@/embedded/environment"
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -592,6 +593,7 @@ const isEditingElement = (el: EventTarget | null): boolean => {
 }
 
 const onGlobalKey = (e: KeyboardEvent) => {
+  if (!isEmbeddedTarget(e.target)) return
   const isCmd = e.metaKey || e.ctrlKey
   if (isCmd && e.key.toLowerCase() === 'k') {
     // Always allow ⌘K to open, even from an input.

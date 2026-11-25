@@ -8,8 +8,11 @@
             <div ref="sqContainerRef" class="suggested-questions-container">
                 <!-- 骨架屏占位 -->
                 <div v-if="sqInitialLoad && suggestedQuestions.length === 0" class="suggested-questions-inner">
-                    <div class="suggested-questions-title"><t-skeleton animation="gradient"
-                            :row-col="[{ width: '120px', height: '14px' }]" /></div>
+                    <div class="suggested-questions-title-row">
+                        <div class="suggested-questions-caption">
+                            <t-skeleton animation="gradient" :row-col="[{ width: '120px', height: '14px' }]" />
+                        </div>
+                    </div>
                     <div class="suggested-questions-grid">
                         <div v-for="n in 6" :key="'sq-skel-' + n" class="suggested-question-card sq-card-skeleton">
                             <t-skeleton animation="gradient"

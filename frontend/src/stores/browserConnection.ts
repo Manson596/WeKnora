@@ -11,11 +11,13 @@ export type BrowserAccountStatus = {
 type BrowserConnectionState = BrowserAccountStatus & {
   loaded: boolean
   subscribers: number
+  pollingActive: boolean
 }
 
 let pollTimer: ReturnType<typeof setTimeout> | undefined
 let pollController: AbortController | undefined
 let visibilityHandler: (() => void) | undefined
+let pollingController: AbortController | undefined
 
 export const useBrowserConnectionStore = defineStore('browserConnection', {
   state: (): BrowserConnectionState => ({
@@ -24,6 +26,7 @@ export const useBrowserConnectionStore = defineStore('browserConnection', {
     extension_available: false,
     loaded: false,
     subscribers: 0,
+    pollingActive: true,
   }),
   getters: {
     online: (state) => state.enabled && state.connected,
@@ -38,10 +41,23 @@ export const useBrowserConnectionStore = defineStore('browserConnection', {
       this.loaded = true
     },
     async refresh() {
+      const signal = pollController?.signal
       const result = await get<{ data: BrowserAccountStatus }>('/api/v1/me/browser', {
-        signal: pollController?.signal,
+        signal,
       })
-      this.apply(result.data)
+      if (!signal?.aborted) this.apply(result.data)
+    },
+    setPollingActive(active: boolean) {
+      if (this.pollingActive === active) return
+      this.pollingActive = active
+      pollController?.abort()
+      pollController = undefined
+      clearTimeout(pollTimer)
+      pollTimer = undefined
+      if (active && this.subscribers > 0) {
+        pollController = new AbortController()
+        void this.poll()
+      }
     },
     watchStatus() {
       this.subscribers += 1
@@ -66,12 +82,19 @@ export const useBrowserConnectionStore = defineStore('browserConnection', {
       pollTimer = undefined
     },
     async poll() {
+      const controller = pollController
+      if (!this.pollingActive || this.subscribers === 0 || !controller || controller.signal.aborted || pollingController === controller) return
+      clearTimeout(pollTimer)
+      pollTimer = undefined
+      pollingController = controller
       try {
         if (!document.hidden) await this.refresh()
       } catch {
         // Keep the last known status; the composer stays conservative once loaded.
+      } finally {
+        if (pollingController === controller) pollingController = undefined
       }
-      if (this.subscribers > 0) {
+      if (this.pollingActive && this.subscribers > 0 && pollController === controller && !controller.signal.aborted) {
         pollTimer = setTimeout(() => { void this.poll() }, this.online ? 5000 : 3000)
       }
     },

@@ -24,6 +24,7 @@
 </template>
 <script setup lang="ts">
 import Menu from '@/components/menu.vue'
+import { isEmbeddedTarget } from '@/embedded/environment'
 import { ref, onMounted, onUnmounted, nextTick, provide, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router'
 import UploadMask from '@/components/upload-mask.vue'
@@ -146,6 +147,7 @@ const shouldHandleGlobalFileDrag = (event: DragEvent): boolean => {
 
 // 全局拖拽事件处理
 const handleGlobalDragEnter = (event: DragEvent) => {
+    if (!isEmbeddedTarget(event.target)) return;
     if (!shouldHandleGlobalFileDrag(event)) return;
     dragCounter++;
     if (event.dataTransfer) {
@@ -155,6 +157,7 @@ const handleGlobalDragEnter = (event: DragEvent) => {
 }
 
 const handleGlobalDragOver = (event: DragEvent) => {
+    if (!isEmbeddedTarget(event.target)) return;
     if (!shouldHandleGlobalFileDrag(event)) return;
     if (event.dataTransfer) {
         event.dataTransfer.dropEffect = 'copy';
@@ -162,6 +165,7 @@ const handleGlobalDragOver = (event: DragEvent) => {
 }
 
 const handleGlobalDragLeave = (event: DragEvent) => {
+    if (!isEmbeddedTarget(event.target)) return;
     if (!shouldHandleGlobalFileDrag(event)) return;
     dragCounter--;
     if (dragCounter === 0) {
@@ -170,6 +174,7 @@ const handleGlobalDragLeave = (event: DragEvent) => {
 }
 
 const handleGlobalDrop = async (event: DragEvent) => {
+    if (!isEmbeddedTarget(event.target)) return;
     if (!shouldHandleGlobalFileDrag(event)) return;
     dragCounter = 0;
     ismask.value = false;

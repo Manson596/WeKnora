@@ -5,6 +5,7 @@ import type { SourceLocateRequest } from '@/utils/sourceLocator'
 import { resolvePdfSource, mergeSourceRects, type PdfTarget } from '@/utils/pdfSourceLocate'
 import { findTextRanges } from '@/utils/sourceLocatorDom'
 import { loadPdfJs, type PdfJs } from './pdfjsLoader'
+import { getStaticAssetUrl } from '@/embedded/environment'
 
 type PdfDocument = Awaited<ReturnType<PdfJs['getDocument']>['promise']>
 type PdfPage = Awaited<ReturnType<PdfDocument['getPage']>>
@@ -91,7 +92,7 @@ async function openDocument(data: ArrayBuffer) {
   // pdf.js takes ownership of the buffer; keep the caller's copy intact.
   const task = lib.getDocument({
     data: new Uint8Array(data.slice(0)),
-    wasmUrl: `${import.meta.env.BASE_URL}pdfjs/wasm/`,
+    wasmUrl: getStaticAssetUrl('pdfjs/wasm/'),
   })
   loadingTask = task
   const doc = await task.promise

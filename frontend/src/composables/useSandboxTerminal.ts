@@ -1,5 +1,6 @@
 import { onUnmounted, ref, type Ref } from 'vue'
 import { post } from '@/utils/request'
+import { getWebSocketBaseUrl } from '@/utils/api-base'
 import { readStoredPtyId, writeStoredPtyId } from '@/utils/sandboxPtyId'
 
 export type SandboxTerminalStatus =
@@ -39,9 +40,7 @@ const PENDING_OUTPUT_MAX_BYTES = 1024 * 1024
 const INPUT_FRAME_MAX_BYTES = 2048
 
 function resolveWsBase(): string {
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
-  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
-  return `${protocol}://${window.location.host}${base}`
+  return getWebSocketBaseUrl()
 }
 
 async function mintTerminalTicket(sessionId: string): Promise<string> {

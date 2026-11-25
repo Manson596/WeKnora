@@ -5,6 +5,7 @@
  * stays with the element while it lives. Credentials are never read.
  */
 import { isSecretLabel, lineOf, markdownOutline, PageFillError, readLines } from './pageText'
+import { getContentRoot, queryEmbeddedElements } from '../embedded/environment'
 
 export type PageFieldKind =
   | 'text' | 'multiline' | 'number' | 'select' | 'multiselect' | 'native-select' | 'checkbox' | 'radio' | 'switch'
@@ -568,7 +569,7 @@ function zIndexOf(el: Element): number {
 
 /** The topmost open dialog or drawer, else the routed page. */
 function pageRoot(): { root: HTMLElement; overlay: boolean } {
-  const overlays = [...document.querySelectorAll<HTMLElement>(OVERLAYS)]
+  const overlays = queryEmbeddedElements(OVERLAYS)
     .filter(el => !el.closest(IGNORED) && !el.querySelector('.assistant-panel') && isShown(el))
   const outermost = overlays.filter(el => !overlays.some(other => other !== el && other.contains(el)))
   if (outermost.length) {
@@ -583,8 +584,8 @@ function pageRoot(): { root: HTMLElement; overlay: boolean } {
     }
     return { root: top, overlay: true }
   }
-  const outlet = document.querySelector<HTMLElement>('.platform-route-outlet') ||
-    document.querySelector<HTMLElement>('main') || document.body
+  const outlet = queryEmbeddedElements('.platform-route-outlet')[0] ||
+    queryEmbeddedElements('main')[0] || getContentRoot()
   return { root: outlet, overlay: false }
 }
 
@@ -602,7 +603,7 @@ function titleOf(root: HTMLElement): string {
 
 function locationOf(root: HTMLElement, overlay: boolean): string {
   const path = `${window.location.pathname}${window.location.hash}`
-  const pageTitle = titleOf(document.querySelector<HTMLElement>('.platform-route-outlet') || document.body) || document.title
+  const pageTitle = titleOf(queryEmbeddedElements('.platform-route-outlet')[0] || getContentRoot()) || document.title
   if (overlay) {
     const title = titleOf(root)
     return clip(`${title ? `${title}, over ` : 'A dialog over '}${pageTitle} (${path})`, 400)
@@ -656,7 +657,7 @@ export function snapshotPage(budget = DEFAULT_BUDGET): PageSnapshot {
     walkChildren(root, 0, state)
   }
   const truncated = state.truncated
-  const messages = [...document.querySelectorAll<HTMLElement>('.t-message, .t-notification')]
+  const messages = queryEmbeddedElements('.t-message, .t-notification')
     .filter(el => !root.contains(el) && isShown(el))
     .map(el => clip(textOf(el), 300))
     .filter(Boolean)

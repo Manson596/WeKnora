@@ -4,6 +4,7 @@
  */
 import { currentView, editableTextField, isAssistantUI } from './pageSnapshot'
 import { lineOf } from './pageText'
+import { getThemeRoots, isEmbeddedTarget } from '../embedded/environment'
 
 export interface PageSelectionInfo {
   text: string
@@ -38,6 +39,7 @@ export function selectedTextControl(): TextControl | null {
 /** What is selected on the page now; undefined keeps the last selection. */
 function readSelection(): PageSelectionInfo | null | undefined {
   const active = document.activeElement
+  if (active && active !== document.body && !isEmbeddedTarget(active)) return null
   // Typing to the assistant moves the focus there; the page keeps its selection.
   if (active && active !== document.body && isAssistantUI(active)) return undefined
   if (active instanceof HTMLTextAreaElement || active instanceof HTMLInputElement) {
@@ -62,6 +64,7 @@ function readSelection(): PageSelectionInfo | null | undefined {
   }
   const selection = document.getSelection()
   if (selection && !selection.isCollapsed && selection.rangeCount) {
+    if (!isEmbeddedTarget(selection.anchorNode) || !isEmbeddedTarget(selection.focusNode)) return null
     if (isAssistantUI(selection.anchorNode) || isAssistantUI(selection.focusNode)) return undefined
     const text = selection.toString().trim()
     if (text) {
@@ -108,7 +111,7 @@ export function installPageAwareness(handlers: PageAwarenessHandlers): () => voi
   const selectionEvents = ['selectionchange', 'select', 'pointerup', 'keyup'] as const
   selectionEvents.forEach(type => document.addEventListener(type, scheduleSelection, true))
   const observer = new MutationObserver(scheduleView)
-  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] })
+  for (const root of getThemeRoots()) observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] })
   checkView()
   return () => {
     selectionEvents.forEach(type => document.removeEventListener(type, scheduleSelection, true))

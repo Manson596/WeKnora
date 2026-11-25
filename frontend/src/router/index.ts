@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
+import { embeddedOptions } from '../embedded/environment'
 import { defineComponent } from 'vue'
 import type { RouteLocationNormalized } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
@@ -61,7 +62,7 @@ function hasPendingSumfenParams(to: RouteLocationNormalized): boolean {
 }
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: embeddedOptions() ? createMemoryHistory() : createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: "/",
@@ -255,7 +256,7 @@ const router = createRouter({
 });
 
 // 持久化 auto-setup / login 返回的认证信息到 store
-function persistLoginResponse(authStore: ReturnType<typeof useAuthStore>, response: any) {
+export function persistLoginResponse(authStore: ReturnType<typeof useAuthStore>, response: any) {
   const activeTenant = response.active_tenant || response.tenant
   if (response.user && response.token) {
     const homeTenantId = response.user.tenant_id ?? activeTenant?.id ?? ''

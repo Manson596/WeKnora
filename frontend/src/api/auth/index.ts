@@ -567,7 +567,8 @@ const SUMFEN_LOGIN_URL = import.meta.env.DEV
  * 注：实测接口 code=1 表示成功，故只校验 token 是否存在。
  */
 export async function sumfenAutoLogin(
-  headers: SumfenLoginHeaders
+  headers: SumfenLoginHeaders,
+  baseUrl?: string,
 ): Promise<{ success: boolean; loginData?: SumfenRawLoginData }> {
   try {
     const reqHeaders: Record<string, string> = { 'Content-Type': 'application/json' }
@@ -580,7 +581,10 @@ export async function sumfenAutoLogin(
     const instanceId = window.__RUNTIME_CONFIG__?.SUMFEN_INSTANCE_ID?.trim()
       || __SUMFEN_INSTANCE_ID__?.trim()
       || 'knowledge'
-    const res = await fetch(SUMFEN_LOGIN_URL, {
+    const loginUrl = baseUrl
+      ? `${baseUrl.replace(/\/+$/, '')}/api/support/llm/weknora/login`
+      : SUMFEN_LOGIN_URL
+    const res = await fetch(loginUrl, {
       method: 'POST',
       headers: reqHeaders,
       body: JSON.stringify({ instance_id: instanceId }),

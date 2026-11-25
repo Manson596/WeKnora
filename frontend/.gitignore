@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 .DS_Store
 dist
+dist-embedded
+.weknora-cache
 dist-ssr
 coverage
 *.local
