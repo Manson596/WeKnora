@@ -55,9 +55,16 @@ const SUMFEN_PARAM_MAP: Record<string, string> = {
   'entity-info-id': 'entity-info-id',
 }
 const SUMFEN_QUERY_KEYS = Object.keys(SUMFEN_PARAM_MAP)
+const IFRAME_DISPLAY_QUERY_KEYS = ['hide_chat', 'hide_nav']
 
 function hasPendingSumfenParams(to: RouteLocationNormalized): boolean {
   return SUMFEN_QUERY_KEYS.some(k => to.query[k])
+}
+
+function withoutEntryParams(to: RouteLocationNormalized, keys: string[]) {
+  const query = { ...to.query }
+  for (const key of keys) delete query[key]
+  return { path: to.path, query, hash: to.hash, replace: true }
 }
 
 const router = createRouter({
@@ -316,13 +323,21 @@ router.beforeEach(async (to, from, next) => {
   }
 
   // iframe 嵌入模式：hide_chat=1 时隐藏对话入口。
-  // 只在参数明确出现时置 true，不在缺席时重置，确保 App.vue 清除参数后状态依然生效。
+  // 只在参数明确出现时置 true，不在缺席时重置，确保路由清除参数后状态依然生效。
   if (to.query.hide_chat === '1') {
     uiStore.setHideChatMode(true)
   }
   // Keep the host's navigation choice after URL cleanup, SPA navigation and reload.
   if (to.query.hide_nav === '1' || to.query.hide_nav === '0') {
     uiStore.setHideNavMode(to.query.hide_nav === '1')
+  }
+  // Display-only entry links can be cleaned immediately. Channel credentials
+  // on protected routes are consumed below, after the login attempt finishes.
+  const publicRoute = to.meta.requiresAuth === false || to.meta.requiresInit === false
+  if (IFRAME_DISPLAY_QUERY_KEYS.some(key => key in to.query)
+    && (publicRoute || !hasPendingSumfenParams(to))) {
+    next(withoutEntryParams(to, IFRAME_DISPLAY_QUERY_KEYS))
+    return
   }
 
   // Preserve bookmarks for tools that have moved out of Settings.
@@ -378,8 +393,8 @@ router.beforeEach(async (to, from, next) => {
   // 检查用户认证状态
   if (to.meta.requiresAuth !== false) {
     // Sumfen 渠道自动登录：URL 携带渠道参数时始终覆盖当前会话（含已登录状态），
-    // 支持 iframe 切换用户场景。App.vue 在挂载后会用 history.replaceState 清除
-    // URL 参数，确保应用内导航不会重复触发此逻辑。
+    // 支持 iframe 切换用户场景。消费参数后通过 Router 替换导航，确保地址栏
+    // 和 route.query 同步清理，列表切换标签时不会再次携带旧登录参数。
     if (hasPendingSumfenParams(to)) {
       const headers: Record<string, string> = {}
       for (const qk of SUMFEN_QUERY_KEYS) {
@@ -396,12 +411,11 @@ router.beforeEach(async (to, from, next) => {
         persistLoginResponse(authStore, result.loginData)
         authStore.setSumfenLogin(true)
         authStore.setSelectedTenant(null, null)
-        // next() 不 next(location)：next(location) 重触发守卫，Pinia computed 尚未刷新会再次走到 /login
-        // URL 渠道参数由 App.vue 用 history.replaceState 清理（不触发导航）
-        next()
-        return
       }
-      // Sumfen 登录失败，继续走常规认证流程
+      // A failed attempt also consumes these credentials. The clean navigation
+      // then runs the normal session/auto-setup checks without retrying the link.
+      next(withoutEntryParams(to, [...SUMFEN_QUERY_KEYS, ...IFRAME_DISPLAY_QUERY_KEYS]))
+      return
     }
 
     if (!authStore.isLoggedIn) {
