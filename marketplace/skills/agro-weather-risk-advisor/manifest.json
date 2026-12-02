@@ -1,0 +1,17 @@
+{
+  "title": "农业灾害天气与农事窗口期评估",
+  "name": "agro-weather-risk-advisor",
+  "description": "将未来逐小时/逐日气象预报转化为农事可执行建议，判断打药、播种、抢收窗口并输出霜冻/高温/暴雨防灾预案。",
+  "category": "水肥气象",
+  "tags": [
+    "倒春寒",
+    "干热风",
+    "农事窗口",
+    "防灾减灾"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 12
+}

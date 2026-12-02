@@ -1,0 +1,38 @@
+{
+  "id": "china-pesticide-registry-mcp",
+  "title": "中国农药登记与安全间隔查询",
+  "name": "China Pesticide Registry MCP",
+  "description": "查询国内合法农药登记证号、有效成分含量、登记适用作物与防治对象、最大残留限量（MRL）与禁限用农药清单。",
+  "usage_instructions": "推荐用药方案前核验农药合法登记范围、安全间隔期及是否属于禁限用农药时调用。",
+  "category": "植保识别",
+  "tags": [
+    "农药登记证",
+    "安全间隔期",
+    "禁限用校验"
+  ],
+  "featured": false,
+  "author": "农业植保合规网关",
+  "icon": "icon.svg",
+  "order": 13,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "X-API-Key"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "农药数据 MCP 服务地址",
+      "placeholder": "例如：https://your-gateway/pesticide-registry/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "API Key（可选）",
+      "placeholder": "若服务需鉴权请填写",
+      "secret": true,
+      "required": false
+    }
+  ]
+}

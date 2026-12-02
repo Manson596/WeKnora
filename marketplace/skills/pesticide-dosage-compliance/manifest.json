@@ -1,0 +1,16 @@
+{
+  "title": "安全科学用药与配比计算",
+  "name": "pesticide-dosage-compliance",
+  "description": "根据亩用药量、稀释倍数、药箱容量与作业面积精确换算配药量，校验混配相容性、二次稀释顺序与采收安全间隔期。",
+  "category": "植保病虫害",
+  "tags": [
+    "农药配比",
+    "混配禁忌",
+    "安全间隔期"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 6
+}

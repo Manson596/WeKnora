@@ -1,0 +1,27 @@
+{
+  "id": "soilgrids-isric-mcp",
+  "title": "ISRIC SoilGrids 全球土壤库",
+  "name": "SoilGrids ISRIC MCP",
+  "description": "接入国际土壤参考与信息中心 ISRIC SoilGrids（250m 分辨率），按经纬度查询 0-200cm 土层 pH、有机碳、氮素、黏粒与砂粒含量。",
+  "usage_instructions": "在缺少实测化验单时，按地块经纬度查询背景土壤理化属性供测土配方与选种参考。",
+  "category": "农业数据",
+  "tags": [
+    "土壤pH",
+    "有机碳",
+    "质地分布"
+  ],
+  "featured": true,
+  "author": "ISRIC World Soil Info",
+  "icon": "icon.svg",
+  "order": 4,
+  "transport_type": "http-streamable",
+  "url": "",
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "SoilGrids MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/soilgrids/mcp",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "leaf-agriculture-mcp",
+  "title": "Leaf Agriculture 农机统一网关",
+  "name": "Leaf Agriculture MCP",
+  "description": "接入 Leaf Agriculture 统一农业 API，跨品牌读取 John Deere、Climate FieldView、CNHI 等农机的地块边界、播种、施肥与收获处方记录。",
+  "usage_instructions": "跨品牌读取大型智能农机田间作业数据、地块边界与产量图时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "John Deere",
+    "FieldView",
+    "农机数据"
+  ],
+  "featured": false,
+  "author": "Leaf Agriculture",
+  "icon": "icon.svg",
+  "order": 16,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "Leaf MCP 服务地址",
+      "placeholder": "例如：https://your-gateway/leaf-agri/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "Leaf API Token",
+      "placeholder": "请输入 Leaf Agriculture Bearer Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

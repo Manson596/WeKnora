@@ -1,0 +1,16 @@
+{
+  "title": "因地制宜良种选育推荐",
+  "name": "seed-variety-selector",
+  "description": "结合当地无霜期、有效积温、土壤盐碱/旱涝条件与市场定位，对比审定品种的抗逆性、熟期与产量表现给出选种清单。",
+  "category": "种植生产",
+  "tags": [
+    "品种推荐",
+    "抗病抗逆",
+    "审定品种"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 10
+}

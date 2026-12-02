@@ -1,0 +1,17 @@
+{
+  "title": "农田碳汇与温室气体排放核算",
+  "name": "agri-carbon-ghg-accounting",
+  "description": "依据 IPCC 指南与农业生命周期评价（LCA）方法，核算稻田 CH4、农田 N2O、土壤有机碳（SOC）变化及单位产量碳足迹。",
+  "category": "农业科研",
+  "tags": [
+    "碳中和",
+    "CH4/N2O",
+    "土壤固碳",
+    "LCA"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 27
+}

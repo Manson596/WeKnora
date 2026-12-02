@@ -1,0 +1,16 @@
+{
+  "title": "作物全生育期农事日历",
+  "name": "crop-calendar-planner",
+  "description": "按种植区域、品种熟期与播栽日期，自动排布整地、播种、水肥、整枝、植保到采收的全周期标准化农事日历。",
+  "category": "种植生产",
+  "tags": [
+    "生育期",
+    "农事计划",
+    "标准作业"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 9
+}

@@ -1,0 +1,16 @@
+{
+  "title": "作物产量估测与采收计划",
+  "name": "crop-yield-forecasting",
+  "description": "融合田间样方测产（亩穗数/穗粒数/千粒重或单株果数/单果重）与遥感长势指标，估算总产量并制定采收与运力计划。",
+  "category": "遥感监测",
+  "tags": [
+    "产量预测",
+    "田间测产",
+    "采收排期"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 15
+}

@@ -1,0 +1,37 @@
+{
+  "id": "greenhouse-env-iot-mcp",
+  "title": "智能温室环控网关 MCP",
+  "name": "Greenhouse Climate IoT MCP",
+  "description": "连接设施大棚环境监测与环控柜（MQTT/Modbus 网关），实时读取棚内温湿度、光照强度、CO2 浓度并查询/调节风机、湿帘、遮阳网与补光灯。",
+  "usage_instructions": "查看温室大棚实时环境参数或联动放风、遮阳、补光设备时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "温室监测",
+    "卷膜风机",
+    "CO2光照"
+  ],
+  "featured": false,
+  "author": "设施农业物联网",
+  "icon": "icon.svg",
+  "order": 18,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "温室环控 MCP 地址",
+      "placeholder": "例如：https://your-gateway/greenhouse/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "网关 Token",
+      "placeholder": "请输入环控网关访问 Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

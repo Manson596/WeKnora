@@ -1,0 +1,34 @@
+{
+  "id": "amap-farmland-gis-mcp",
+  "title": "高德地图 · 农田定位与调度",
+  "name": "Amap Farmland GIS MCP",
+  "description": "集成高德官方 Maps MCP，支持农场/村庄地址转经纬度、农机跨区调度路径规划、周边农资店/烘干厂/冷库 POI 检索。",
+  "usage_instructions": "需要将农场地址转为经纬度坐标、规划农机转场路线或检索周边农业配套设施时调用。",
+  "category": "遥感地信",
+  "tags": [
+    "经纬度解析",
+    "农机路线",
+    "周边农资"
+  ],
+  "featured": false,
+  "author": "高德开放平台",
+  "icon": "icon.svg",
+  "order": 11,
+  "transport_type": "stdio",
+  "stdio_config": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@amap/amap-maps-mcp-server"
+    ]
+  },
+  "required_inputs": [
+    {
+      "key": "env_vars.AMAP_MAPS_API_KEY",
+      "label": "高德 Web 服务 API Key",
+      "placeholder": "在 lbs.amap.com 控制台创建 Web 服务 Key",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

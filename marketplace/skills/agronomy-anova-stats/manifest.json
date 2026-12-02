@@ -1,0 +1,16 @@
+{
+  "title": "农学试验方差分析与多重比较",
+  "name": "agronomy-anova-stats",
+  "description": "指导农学试验数据的正态性/方差齐性检验、单多因素方差分析、LSD/Duncan/Tukey 多重比较显著性字母标记及科研三线表整理。",
+  "category": "农业科研",
+  "tags": [
+    "ANOVA",
+    "LSD/Duncan",
+    "三线表"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 22
+}

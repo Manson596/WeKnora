@@ -1,0 +1,37 @@
+{
+  "id": "sentinel-hub-ndvi-mcp",
+  "title": "Sentinel Hub 哨兵遥感 MCP",
+  "name": "Sentinel Hub NDVI MCP",
+  "description": "连接欧洲哥白尼 Sentinel Hub 遥感服务，按农田多边形坐标获取 Sentinel-2 多光谱影像与 NDVI/NDRE/NDWI 长势指数。",
+  "usage_instructions": "需要对农田地块边界执行卫星遥感长势分析、NDVI 时序监测或灾损评估时调用。",
+  "category": "遥感地信",
+  "tags": [
+    "Sentinel-2",
+    "NDVI",
+    "多光谱"
+  ],
+  "featured": true,
+  "author": "Copernicus / Sentinel Hub",
+  "icon": "icon.svg",
+  "order": 3,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "MCP 服务地址 (URL)",
+      "placeholder": "例如：https://your-gateway/sentinel-hub/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "Sentinel Hub Access Token",
+      "placeholder": "请输入 OAuth / Bearer Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

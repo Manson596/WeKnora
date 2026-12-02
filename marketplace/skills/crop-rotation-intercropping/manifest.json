@@ -1,0 +1,16 @@
+{
+  "title": "轮作倒茬与间作套种规划",
+  "name": "crop-rotation-intercropping",
+  "description": "破解重茬连作障碍与土传病害，规划禾豆轮作、水旱轮作及玉米大豆带状复合种植等高效立体种植模式。",
+  "category": "种植生产",
+  "tags": [
+    "轮作倒茬",
+    "连作障碍",
+    "间作套种"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 11
+}

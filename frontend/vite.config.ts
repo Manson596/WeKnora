@@ -54,7 +54,7 @@ const DEV_PROXY_TARGET =
   'http://localhost:8080'
 
 // Sumfen 渠道登录 API 代理，走 Vite 代理避免浏览器 CORS preflight 拦截自定义 header
-const SUMFEN_DEV_API_TARGET = process.env.VITE_SUMFEN_API_URL || 'http://192.168.3.36:3000'
+const SUMFEN_DEV_API_TARGET = process.env.VITE_SUMFEN_API_URL || 'http://localhost:3000'
 
 function resolveVueOfficePptxEntry(): string {
   try {

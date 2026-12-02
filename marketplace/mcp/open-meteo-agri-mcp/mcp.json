@@ -1,0 +1,25 @@
+{
+  "id": "open-meteo-agri-mcp",
+  "title": "Open-Meteo 全球农气与墒情",
+  "name": "Open-Meteo Agri MCP",
+  "description": "对接免费开源 Open-Meteo 气象服务，无需 API Key 即可查询全球经纬度温湿风、多层土壤温湿度、参考蒸散量 ET0 及历史气候数据。",
+  "usage_instructions": "需要免费查询全球任意经纬度历史气象、土壤含水率、太阳辐射与 ET0 蒸散量时调用。",
+  "category": "气象环境",
+  "tags": [
+    "免Key免费",
+    "土壤墒情",
+    "蒸散量ET0"
+  ],
+  "featured": true,
+  "author": "Open-Meteo / Community",
+  "icon": "icon.svg",
+  "order": 2,
+  "transport_type": "stdio",
+  "stdio_config": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "open-meteo-mcp-server"
+    ]
+  }
+}

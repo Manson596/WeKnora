@@ -1,0 +1,27 @@
+{
+  "id": "faostat-agri-data-mcp",
+  "title": "FAOSTAT 联合国粮农统计 MCP",
+  "name": "FAOSTAT Agri Data MCP",
+  "description": "接入联合国粮农组织 FAOSTAT 公开统计数据库，查询全球及分国别主要农作物单产、播种面积、农产品进出口贸易与化肥投入统计。",
+  "usage_instructions": "撰写农业行业研究、宏观供需分析或对比国内外作物单产与贸易数据时调用。",
+  "category": "农业数据",
+  "tags": [
+    "全球产量",
+    "种植面积",
+    "农产品贸易"
+  ],
+  "featured": false,
+  "author": "FAO / Open Data",
+  "icon": "icon.svg",
+  "order": 20,
+  "transport_type": "http-streamable",
+  "url": "",
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "FAOSTAT MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/faostat/mcp",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "农产品行情与错峰销售顾问",
+  "name": "agri-price-market-advisor",
+  "description": "汇总主产区地头价与销地批发价走势、上市周期与冷链储藏成本，辅助农户和合作社制定分批出货与错峰销售策略。",
+  "category": "经营产销",
+  "tags": [
+    "产地行情",
+    "价格趋势",
+    "错峰上市"
+  ],
+  "featured": true,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 5
+}

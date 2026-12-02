@@ -1,0 +1,17 @@
+{
+  "title": "作物模型参数率定与情景模拟",
+  "name": "crop-model-calibration",
+  "description": "协助开展 WOFOST、DSSAT、APSIM 等机理作物模型的气象/土壤/品种参数准备、敏感性分析、分步率定验证与气候变化情景模拟。",
+  "category": "农业科研",
+  "tags": [
+    "WOFOST",
+    "DSSAT",
+    "APSIM",
+    "参数率定"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 23
+}

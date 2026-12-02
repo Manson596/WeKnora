@@ -1,0 +1,16 @@
+{
+  "title": "设施温室环境调控策略",
+  "name": "greenhouse-climate-control",
+  "description": "围绕设施蔬菜/草莓/花卉的昼夜温差、空气湿度、VPD 饱和水汽压差、光照与 CO2 浓度，制定通风、遮阳与补光策略。",
+  "category": "水肥气象",
+  "tags": [
+    "温室大棚",
+    "温湿光气",
+    "防结露"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 13
+}

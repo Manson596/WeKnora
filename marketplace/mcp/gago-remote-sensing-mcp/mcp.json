@@ -1,0 +1,37 @@
+{
+  "id": "gago-remote-sensing-mcp",
+  "title": "佳格天地 · 农业时空遥感 MCP",
+  "name": "Gago Agri Remote Sensing MCP",
+  "description": "对接佳格天地农业时空大数据接口，提供国内高标准农田地块识别、作物分类分布、区域旱情与农险遥感核赔数据。",
+  "usage_instructions": "查询高标准农田遥感监测、作物种植面积统计或灾情遥感核验数据时调用。",
+  "category": "遥感地信",
+  "tags": [
+    "高标准农田",
+    "长势监测",
+    "农险核损"
+  ],
+  "featured": false,
+  "author": "佳格天地",
+  "icon": "icon.svg",
+  "order": 10,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "佳格天地 MCP 服务地址",
+      "placeholder": "例如：https://your-gateway/gago/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "授权 Token",
+      "placeholder": "请输入企业对接 Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}
