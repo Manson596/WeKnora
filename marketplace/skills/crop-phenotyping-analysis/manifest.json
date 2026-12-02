@@ -1,0 +1,16 @@
+{
+  "title": "高通量作物表型组数据分析",
+  "name": "crop-phenotyping-analysis",
+  "description": "梳理田间无人机多光谱/RGB/激光雷达与室内高通量成像表型数据清洗、植被指数提取、Logistic/Gompertz 生长曲线拟合及表型相关性分析。",
+  "category": "农业科研",
+  "tags": [
+    "表型组",
+    "无人机三维",
+    "生长曲线"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 24
+}

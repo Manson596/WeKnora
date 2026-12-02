@@ -1,0 +1,38 @@
+{
+  "id": "plant-id-health-mcp",
+  "title": "Plant.id 作物病害视觉诊断",
+  "name": "Plant.id Health MCP",
+  "description": "对接 Kindwise Plant.id 植物健康评估 API，上传作物病叶或病果图像即可识别具体病原类型、病害概率与防治建议参考。",
+  "usage_instructions": "需要对用户上传的农作物病斑/虫害照片执行视觉 AI 病理识别时调用。",
+  "category": "植保识别",
+  "tags": [
+    "病害拍照识别",
+    "叶斑诊断",
+    "虫害检测"
+  ],
+  "featured": false,
+  "author": "Kindwise",
+  "icon": "icon.svg",
+  "order": 12,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "Api-Key"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "Plant.id MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/plant-id/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "Plant.id API Key",
+      "placeholder": "在 admin.kindwise.com 获取",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

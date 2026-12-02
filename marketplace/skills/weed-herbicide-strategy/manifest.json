@@ -1,0 +1,17 @@
+{
+  "title": "田间杂草识别与除草方案",
+  "name": "weed-herbicide-strategy",
+  "description": "区分禾本科、阔叶与莎草科杂草，按苗前封闭与苗后茎叶处理阶段制定安全除草方案，防范下茬残留药害。",
+  "category": "植保病虫害",
+  "tags": [
+    "除草剂",
+    "禾本科",
+    "阔叶草",
+    "抗性治理"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 8
+}

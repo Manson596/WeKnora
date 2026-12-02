@@ -1,0 +1,27 @@
+{
+  "id": "nasa-power-agro-mcp",
+  "title": "NASA POWER 农业气候辐射",
+  "name": "NASA POWER Agro MCP",
+  "description": "对接 NASA POWER 农业气象数据集，拉取逐日太阳总辐射、最高/最低温、降水、露点与风速，直接驱动 WOFOST/DSSAT 作物生长模拟。",
+  "usage_instructions": "计算作物有效积温、光合辐射或准备作物生长模型气象输入时调用。",
+  "category": "气象环境",
+  "tags": [
+    "太阳辐射",
+    "历史气候",
+    "作物模型"
+  ],
+  "featured": false,
+  "author": "NASA LaRC",
+  "icon": "icon.svg",
+  "order": 8,
+  "transport_type": "http-streamable",
+  "url": "",
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "NASA POWER MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/nasa-power/mcp",
+      "required": true
+    }
+  ]
+}

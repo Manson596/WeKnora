@@ -1,0 +1,38 @@
+{
+  "id": "caiyun-weather-mcp",
+  "title": "彩云天气 · 分钟级降水雷达",
+  "name": "Caiyun Weather MCP",
+  "description": "接入彩云天气分钟级降雨预报 API，精准判断未来 2 小时地块是否落雨，适合飞防施药、晒粮与抢收作业前核验。",
+  "usage_instructions": "需要精确判断地块未来 2 小时分钟级降雨和短临风速时调用。",
+  "category": "气象环境",
+  "tags": [
+    "分钟级降雨",
+    "雷达回波",
+    "喷药窗口"
+  ],
+  "featured": false,
+  "author": "Caiyun Tech",
+  "icon": "icon.svg",
+  "order": 7,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "X-Caiyun-Token"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "彩云天气 MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/caiyun/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "彩云天气 Token",
+      "placeholder": "在彩云科技开放平台获取",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

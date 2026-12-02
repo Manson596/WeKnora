@@ -1,0 +1,17 @@
+{
+  "title": "病虫害爆发气象风险预警",
+  "name": "pest-outbreak-warning",
+  "description": "基于作物易感生育期、温湿雨露条件及虫情测报数据，评估赤霉病、稻瘟病、晚疫病、霜霉病与迁飞害虫爆发风险。",
+  "category": "植保病虫害",
+  "tags": [
+    "气象预警",
+    "赤霉病",
+    "稻瘟病",
+    "虫情"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 7
+}

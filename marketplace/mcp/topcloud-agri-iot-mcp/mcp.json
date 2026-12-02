@@ -1,0 +1,37 @@
+{
+  "id": "topcloud-agri-iot-mcp",
+  "title": "托普云农 · 田间四情物联网",
+  "name": "TopCloud Agri IoT MCP",
+  "description": "对接托普云农智慧农业物联网云平台，拉取田间虫情测报灯识别统计、多层土壤墒情站、苗情抓拍相机与小型气象站数据。",
+  "usage_instructions": "需要获取田间四情（虫情、墒情、苗情、灾情）实时监测数据时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "虫情测报灯",
+    "墒情站",
+    "孢子捕捉"
+  ],
+  "featured": false,
+  "author": "托普云农",
+  "icon": "icon.svg",
+  "order": 15,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "托普云农 MCP 网关地址",
+      "placeholder": "例如：https://your-gateway/topcloud-iot/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "平台 Token",
+      "placeholder": "请输入物联网云平台授权 Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

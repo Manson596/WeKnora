@@ -1,0 +1,37 @@
+{
+  "id": "xag-open-agri-mcp",
+  "title": "极飞开放平台 · 无人农场 MCP",
+  "name": "XAG Open Agri MCP",
+  "description": "对接极飞开放平台（open.xa.com），查询植保无人机、农业无人车、农机自驾仪作业轨迹及农田物联传感器遥测数据。",
+  "usage_instructions": "查询极飞农业装备实时作业进度、地块航测成果与田间物联环境指标时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "无人车",
+    "农机自驾仪",
+    "智慧农场"
+  ],
+  "featured": false,
+  "author": "极飞科技 XAG",
+  "icon": "icon.svg",
+  "order": 14,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "极飞 MCP 网关地址",
+      "placeholder": "例如：https://your-gateway/xag-agri/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "极飞开放平台 Token",
+      "placeholder": "请输入授权 Access Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

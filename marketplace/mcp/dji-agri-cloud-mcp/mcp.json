@@ -1,0 +1,37 @@
+{
+  "id": "dji-agri-cloud-mcp",
+  "title": "大疆农业云 · 无人机作业 MCP",
+  "name": "DJI Agriculture Cloud MCP",
+  "description": "对接大疆农业云 / DJI Cloud API，同步农田航测正射图、飞防作业面积、航线轨迹与变量处方图任务状态。",
+  "usage_instructions": "查询大疆农业无人机作业记录、航测地块边界或同步飞防任务时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "植保无人机",
+    "航测图",
+    "飞防作业"
+  ],
+  "featured": true,
+  "author": "DJI Agriculture",
+  "icon": "icon.svg",
+  "order": 6,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "大疆农业 MCP 网关地址",
+      "placeholder": "例如：https://your-gateway/dji-agri/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "平台访问令牌 (Token)",
+      "placeholder": "请输入大疆云平台鉴权 Token",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

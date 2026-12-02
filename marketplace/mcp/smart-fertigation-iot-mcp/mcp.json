@@ -1,0 +1,37 @@
+{
+  "id": "smart-fertigation-iot-mcp",
+  "title": "水肥一体化与智能阀控 MCP",
+  "name": "Smart Fertigation IoT MCP",
+  "description": "对接田间水肥一体化首部与 LoRa/4G 电磁阀控制器，查询管网水压、母液 EC/pH 及各轮灌区阀门状态，并支持人工确认后启停灌溉。",
+  "usage_instructions": "查询灌溉阀组运行状态、水肥机 EC/pH 或执行轮灌启停控制时调用。",
+  "category": "物联网农机",
+  "tags": [
+    "电磁阀",
+    "EC/pH",
+    "轮灌控制"
+  ],
+  "featured": false,
+  "author": "智慧灌溉网关",
+  "icon": "icon.svg",
+  "order": 17,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "bearer"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "灌溉网关 MCP 地址",
+      "placeholder": "例如：https://your-gateway/fertigation/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.token",
+      "label": "设备控制 Token",
+      "placeholder": "请输入网关访问密钥",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

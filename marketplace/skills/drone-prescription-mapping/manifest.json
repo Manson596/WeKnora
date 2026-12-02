@@ -1,0 +1,16 @@
+{
+  "title": "无人机变量施药处方图规划",
+  "name": "drone-prescription-mapping",
+  "description": "结合多光谱长势分区与田间病虫分布，规划无人机飞防航高、雾滴粒径、亩喷液量及分区变量施药/施肥参数。",
+  "category": "遥感监测",
+  "tags": [
+    "植保无人机",
+    "变量作业",
+    "处方图"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 14
+}

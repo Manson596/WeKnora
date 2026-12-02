@@ -1,0 +1,16 @@
+{
+  "title": "土壤微生物组与根际互作分析",
+  "name": "soil-microbiome-metabolome",
+  "description": "围绕农田土壤与根际 16S/ITS 扩增子、宏基因组及根系分泌物代谢组数据，规划多样性分析、关键差异菌群筛选与环境因子关联解读。",
+  "category": "农业科研",
+  "tags": [
+    "16S/ITS",
+    "根际菌群",
+    "共现网络"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 26
+}

@@ -1,0 +1,17 @@
+{
+  "title": "农业文献综述与 Meta 效应量分析",
+  "name": "agri-literature-meta-analysis",
+  "description": "指导农学/生态学系统综述检索式构建、PRISMA 筛选流程、自然对数响应比（lnRR）效应量计算、异质性检验及亚组调节因子分析。",
+  "category": "农业科研",
+  "tags": [
+    "Meta分析",
+    "PRISMA",
+    "效应量",
+    "文献综述"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 29
+}

@@ -1,0 +1,38 @@
+{
+  "id": "plantnet-id-mcp",
+  "title": "Pl@ntNet 植物与杂草识别",
+  "name": "Pl@ntNet MCP",
+  "description": "对接 Pl@ntNet 植物识别开放 API，上传田间植物或杂草照片即可返回候选物种、学名科属与置信度评分。",
+  "usage_instructions": "需要通过图片识别未知作物、野生植物或田间杂草种类时调用。",
+  "category": "植保识别",
+  "tags": [
+    "物种识别",
+    "田间杂草",
+    "图像识别"
+  ],
+  "featured": true,
+  "author": "Pl@ntNet / Community",
+  "icon": "icon.svg",
+  "order": 5,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "X-API-Key"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "Pl@ntNet MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/plantnet/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "Pl@ntNet API Key",
+      "placeholder": "在 my.plantnet.org 申请",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

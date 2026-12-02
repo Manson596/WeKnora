@@ -1,0 +1,16 @@
+{
+  "title": "农田受灾评估与农险核赔报告",
+  "name": "agri-disaster-loss-assessment",
+  "description": "规范农田洪涝、干旱、冰雹、倒伏、冻害等灾情分级定损、现场取证清单整理与农业保险报案核赔报告撰写。",
+  "category": "遥感监测",
+  "tags": [
+    "灾损评估",
+    "农业保险",
+    "定损取证"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 16
+}

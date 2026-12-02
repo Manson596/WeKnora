@@ -1,0 +1,16 @@
+{
+  "title": "田间试验设计与区组排布",
+  "name": "field-experiment-design",
+  "description": "面向大田与盆栽试验，制定随机完全区组（RCBD）、裂区、拉丁方及正交试验方案，生成随机化小区排布图与田间调查计划。",
+  "category": "农业科研",
+  "tags": [
+    "随机区组",
+    "裂区设计",
+    "小区排布"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 21
+}

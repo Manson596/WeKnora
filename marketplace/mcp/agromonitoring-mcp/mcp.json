@@ -1,0 +1,38 @@
+{
+  "id": "agromonitoring-mcp",
+  "title": "AgroMonitoring 农田遥感与墒情",
+  "name": "AgroMonitoring MCP",
+  "description": "接入 OpenWeather 旗下 AgroMonitoring API，管理农田 Polygon 地块、获取卫星 NDVI/EVI 历史曲线、地表温度与土壤含水率。",
+  "usage_instructions": "按注册的农田多边形查询卫星植被指数、土壤温度湿度及农业气象数据时调用。",
+  "category": "遥感地信",
+  "tags": [
+    "多边形地块",
+    "NDVI/EVI",
+    "土壤温湿"
+  ],
+  "featured": false,
+  "author": "OpenWeather Agro",
+  "icon": "icon.svg",
+  "order": 9,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "X-API-Key"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "AgroMonitoring MCP 地址 (URL)",
+      "placeholder": "例如：https://your-gateway/agromonitoring/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "AgroMonitoring AppID",
+      "placeholder": "在 agromonitoring.com 获取",
+      "secret": true,
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "种植成本核算与亩产效益分析",
+  "name": "farming-cost-profit-analyzer",
+  "description": "核算土地流转、种子、化肥、农药、水电、农机与人工全口径亩均成本，测算盈亏平衡售价及多价格情景毛利率。",
+  "category": "经营产销",
+  "tags": [
+    "成本核算",
+    "亩均效益",
+    "盈亏平衡"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 17
+}

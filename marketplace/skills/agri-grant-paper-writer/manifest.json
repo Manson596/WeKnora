@@ -1,0 +1,16 @@
+{
+  "title": "农业科研论文与基金申报撰写",
+  "name": "agri-grant-paper-writer",
+  "description": "服务农学 SCI / 中文核心论文润色与结构诊断，以及国家自然科学基金（生命/农学学部）和重点研发计划的立项依据、关键科学问题凝练。",
+  "category": "农业科研",
+  "tags": [
+    "国自然基金",
+    "农学SCI",
+    "研究方案"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 30
+}

@@ -1,0 +1,16 @@
+{
+  "title": "农业补贴与项目申报匹配",
+  "name": "agri-policy-subsidy-matcher",
+  "description": "根据经营主体类型、种植面积、设施农机投入与所在地区，梳理可申报的耕地地力补贴、农机购置补贴与高标准农田等项目清单。",
+  "category": "经营产销",
+  "tags": [
+    "农机补贴",
+    "耕地补贴",
+    "项目申报"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 18
+}

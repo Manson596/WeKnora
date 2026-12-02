@@ -1,0 +1,16 @@
+{
+  "title": "作物逆境生理与光合荧光解读",
+  "name": "plant-stress-physiology",
+  "description": "解析干旱、盐碱、高低温与涝渍胁迫下作物气体交换参数（Pn/Gs/Ci/Tr）、叶绿素荧光（Fv/Fm、ΦPSII、NPQ）及抗氧化酶系响应机制。",
+  "category": "农业科研",
+  "tags": [
+    "光合作用",
+    "叶绿素荧光",
+    "抗逆生理"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 28
+}

@@ -1,0 +1,16 @@
+{
+  "title": "绿色有机认证与溯源台账整理",
+  "name": "agri-traceability-compliance",
+  "description": "对照绿色食品、有机产品及农产品承诺达标合格证规范，整理田间投入品台账、农残自检记录与批次溯源档案。",
+  "category": "经营产销",
+  "tags": [
+    "质量溯源",
+    "绿色食品",
+    "承诺达标合格证"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 19
+}

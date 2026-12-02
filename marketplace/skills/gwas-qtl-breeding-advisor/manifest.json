@@ -1,0 +1,17 @@
+{
+  "title": "育种 QTL 定位与全基因组选择",
+  "name": "gwas-qtl-breeding-advisor",
+  "description": "辅助作物遗传育种的多年多点表型 BLUP 计算、GWAS/QTL 显著位点筛选、LD 区间候选基因注释及全基因组选择（GS）亲本配组分析。",
+  "category": "农业科研",
+  "tags": [
+    "GWAS",
+    "QTL",
+    "分子育种",
+    "BLUP"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriLab",
+  "icon": "icon.svg",
+  "order": 25
+}

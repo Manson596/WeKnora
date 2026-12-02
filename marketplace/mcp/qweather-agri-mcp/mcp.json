@@ -1,0 +1,40 @@
+{
+  "id": "qweather-agri-mcp",
+  "title": "和风天气 · 农业气象 MCP",
+  "name": "QWeather Agri MCP",
+  "description": "接入和风天气开放平台（开源 qweather-mcp），查询地块级实时气象、逐小时降雨、30天预报与农业灾害气象预警。",
+  "usage_instructions": "需要查询国内地块实时天气、未来降雨窗口、温湿度与气象预警时调用。",
+  "category": "气象环境",
+  "tags": [
+    "30天预报",
+    "灾害预警",
+    "格点气象"
+  ],
+  "featured": true,
+  "author": "QWeather / Community",
+  "icon": "icon.svg",
+  "order": 1,
+  "transport_type": "stdio",
+  "stdio_config": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "qweather-mcp"
+    ]
+  },
+  "required_inputs": [
+    {
+      "key": "env_vars.QWEATHER_API_KEY",
+      "label": "和风天气 API Key",
+      "placeholder": "在 dev.qweather.com 控制台获取",
+      "secret": true,
+      "required": true
+    },
+    {
+      "key": "env_vars.QWEATHER_API_HOST",
+      "label": "API Host（可选）",
+      "placeholder": "例如：devapi.qweather.com 或专属域名",
+      "required": false
+    }
+  ]
+}

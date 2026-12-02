@@ -1,0 +1,16 @@
+{
+  "title": "精准灌溉与水肥决策",
+  "name": "precision-irrigation-planner",
+  "description": "综合根系层土壤含水率、作物生育期需水规律、蒸散量 ET0 与未来降雨预报，计算亩灌水量与滴灌时长。",
+  "category": "水肥气象",
+  "tags": [
+    "墒情分析",
+    "滴灌方案",
+    "水肥一体化"
+  ],
+  "featured": true,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 2
+}

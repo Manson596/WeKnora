@@ -1,0 +1,16 @@
+{
+  "title": "测土配方施肥方案",
+  "name": "soil-fertility-prescription",
+  "description": "根据土壤有机质、pH、碱解氮、有效磷、速效钾及目标产量，制定基肥与分期追肥配方及酸化/盐渍化改良方案。",
+  "category": "种植生产",
+  "tags": [
+    "测土配方",
+    "氮磷钾",
+    "土壤改良"
+  ],
+  "featured": true,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 4
+}

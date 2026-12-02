@@ -77,6 +77,12 @@ const router = createRouter({
     {
       path: "/login",
       name: "login",
+      component: () => import("../views/auth/custom/LoginBlocked.vue"),
+      meta: { requiresAuth: false, requiresInit: false }
+    },
+    {
+      path: "/login-back",
+      name: "loginBack",
       component: () => import("../views/auth/Login.vue"),
       meta: { requiresAuth: false, requiresInit: false }
     },
@@ -84,12 +90,7 @@ const router = createRouter({
     {
       path: "/register",
       name: "registerByInvite",
-      // Share-link landing page reuses the Login form: the same Vue
-      // component renders both modes and detects ?token=xxx on mount
-      // to switch into invite-register flow. Avoids a parallel page
-      // that would duplicate the OIDC / language-switch / styling
-      // surface for one extra field.
-      component: () => import("../views/auth/Login.vue"),
+      component: () => import("../views/auth/custom/LoginBlocked.vue"),
       meta: { requiresAuth: false, requiresInit: false }
     },
     {
@@ -137,6 +138,12 @@ const router = createRouter({
         {
           path: "knowledge-bases",
           name: "knowledgeBaseList",
+          component: () => import("../views/knowledge/custom/KnowledgeBaseListCustom.vue"),
+          meta: { requiresInit: true, requiresAuth: true }
+        },
+        {
+          path: "knowledge-bases-back",
+          name: "knowledgeBaseListBack",
           component: () => import("../views/knowledge/KnowledgeBaseList.vue"),
           meta: { requiresInit: true, requiresAuth: true }
         },
@@ -166,6 +173,12 @@ const router = createRouter({
         {
           path: "toolbox/:section?",
           name: "toolbox",
+          component: () => import("../views/toolbox/custom/ToolboxCustom.vue"),
+          meta: { requiresInit: true, requiresAuth: true }
+        },
+        {
+          path: "toolbox-back/:section?",
+          name: "toolboxBack",
           component: () => import("../views/toolbox/Toolbox.vue"),
           meta: { requiresInit: true, requiresAuth: true }
         },
@@ -178,6 +191,12 @@ const router = createRouter({
         {
           path: "agents",
           name: "agentList",
+          component: () => import("../views/agent/custom/AgentListCustom.vue"),
+          meta: { requiresInit: true, requiresAuth: true, requiredCapability: 'agents' }
+        },
+        {
+          path: "agents-back",
+          name: "agentListBack",
           component: () => import("../views/agent/AgentList.vue"),
           meta: { requiresInit: true, requiresAuth: true, requiredCapability: 'agents' }
         },

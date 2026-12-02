@@ -1,0 +1,16 @@
+{
+  "title": "作物病虫害智能诊断",
+  "name": "crop-disease-diagnosis",
+  "description": "结合叶片/茎秆/果实症状描述、田间图像与近期气象条件，鉴别真菌、细菌、病毒及虫害类型并输出综合防治方案。",
+  "category": "植保病虫害",
+  "tags": [
+    "病虫害识别",
+    "症状鉴别",
+    "综合防治"
+  ],
+  "featured": true,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 1
+}

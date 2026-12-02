@@ -1,0 +1,16 @@
+{
+  "title": "畜禽水产健康巡检与饲喂建议",
+  "name": "livestock-aquaculture-health",
+  "description": "覆盖水产养殖溶氧/氨氮/亚硝酸盐水质诊断与投喂调整，以及畜禽舍温湿氨气环境、采食异常巡检与生物安全建议。",
+  "category": "畜牧水产",
+  "tags": [
+    "水质调控",
+    "畜禽巡检",
+    "料肉比"
+  ],
+  "featured": false,
+  "version": "1.0.0",
+  "author": "AgriHub",
+  "icon": "icon.svg",
+  "order": 20
+}

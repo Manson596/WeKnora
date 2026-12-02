@@ -1,0 +1,38 @@
+{
+  "id": "cnhnb-market-price-mcp",
+  "title": "惠农网 · 农产品产地行情 MCP",
+  "name": "CNHNB Market Price MCP",
+  "description": "对接惠农网农产品行情数据接口，按品类、规格和产区查询全国产地实时报价、近 30 日涨跌幅、批发市场均价与采购热度。",
+  "usage_instructions": "需要查询蔬菜、水果、粮油、畜禽等农产品产地实时价格与近期行情趋势时调用。",
+  "category": "产销行情",
+  "tags": [
+    "产地报价",
+    "批发市场",
+    "供需指数"
+  ],
+  "featured": false,
+  "author": "惠农大数据",
+  "icon": "icon.svg",
+  "order": 19,
+  "transport_type": "http-streamable",
+  "url": "",
+  "auth_config": {
+    "auth_type": "api_key",
+    "api_key_header": "X-API-Key"
+  },
+  "required_inputs": [
+    {
+      "key": "url",
+      "label": "行情数据 MCP 地址",
+      "placeholder": "例如：https://your-gateway/cnhnb-price/mcp",
+      "required": true
+    },
+    {
+      "key": "auth_config.api_key",
+      "label": "数据接口 API Key",
+      "placeholder": "请输入惠农大数据 API Key",
+      "secret": true,
+      "required": true
+    }
+  ]
+}
